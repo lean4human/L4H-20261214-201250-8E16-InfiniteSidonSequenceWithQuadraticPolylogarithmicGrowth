@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-201250-8E16-InfiniteSidonSequenceWithQuadraticPolylogarithmicGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "240e6fc5d53dac01370bf07952be28fd66adaa470ae17927fe7ea70117a63ba4",
+      "source": {
+        "revision": "498f6a4f23593ded8a4865f333843f570dc2c610",
+        "path": "README.md",
+        "sha256": "c4d1648eb4512676aa8b2430ee319f070247fb6e74d059c03c708e9c38ecf35d",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 98 (PDF p. 10). The question leading into equation (6). The logarithmic bound is read on indices at least two.",
+        "prior_credit": "Paul Erdős poses the fixed-logarithmic-power upper bound independently after equation (5). Ruzsa and Cilleruelo reach the smaller recorded counting exponent."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist an infinite $B_2$ sequence in the printed sense and positive real constants $C$ and $D$ such that\n$$\na_k<C k^2(\\log k)^D\n$$\nfor every integer $k\\ge2$?",
+          "title": "Erdős’s quadratic growth bound with a fixed logarithmic power for a Sidon sequence",
+          "value": "The proposition records a single logarithmic power and upper-bound constant for the entire tail."
+        },
+        "zh": {
+          "statement": "是否存在一条符合原刊定义的无限 $B_2$ 序列，以及正实常数 $C,D$，使每个整数 $k\\ge2$ 都满足\n$$\na_k<C k^2(\\log k)^D?\n$$",
+          "title": "Erdős 关于 Sidon 序列的二次乘固定对数幂增长上界",
+          "value": "明确一条序列的整个尾部共用一个固定对数幂和上界常数。"
+        }
+      }
+    }
+  }
 }
