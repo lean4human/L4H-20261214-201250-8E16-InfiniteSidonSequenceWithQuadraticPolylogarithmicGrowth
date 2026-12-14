@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an infinite $B_2$ sequence in the printed sense and positive real constants $C$ and $D$ such that",
+      "id": "infinite-sequence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, ErdosSidonDistinctSums a ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence consists of positive integers with $1\\le a_1<a_2<\\cdots$.",
+      "id": "positive-strict-order",
+      "lean_fragment": "def ErdosSidonDistinctSums (a : ℕ → ℕ) : Prop :=\n  0 < a 0 ∧ StrictMono a ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus the sums $a_i+a_j$ with $i<j$ are pairwise distinct",
+      "id": "distinct-pair-sums",
+      "lean_fragment": "    (∀ i j k l : ℕ, i < j → k < l →\n      a i + a j = a k + a l → i = k ∧ j = l) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and none equals a single term. The empty sum, if included, is zero.",
+      "id": "singletons-and-empty-sum",
+      "lean_fragment": "    (∀ i j k : ℕ, i < j → a i + a j ≠ a k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "positive real constants $C$ and $D$ such that",
+      "id": "fixed-positive-constants",
+      "lean_fragment": "    ∃ C D : ℝ, 0 < C ∧ 0 < D ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $k\\ge2$?",
+      "id": "applicable-indices",
+      "lean_fragment": "      ∀ k : ℕ, 1 < k →\n        (a (k - 1) : ℝ) <",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_k<C k^2(\\log k)^D",
+      "id": "strict-growth-bound",
+      "lean_fragment": "        (a (k - 1) : ℝ) <\n          C * (k : ℝ) ^ (2 : ℕ) * Real.rpow (Real.log (k : ℝ)) D",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d4df53920fdf77ea9435ffa1cbd0a04d60f735a7",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement makes one choice of the sequence, the upper-bound constant and the logarithmic power, using the printed distinct-term sum conditions. The bound begins at the second index, where the logarithm is positive.",
+      "credit": "Paul Erdős poses the question in equation (6) of his 1980 survey and attributes the distinct-term definition to Simon Sidon. Imre Z. Ruzsa and Javier Cilleruelo attain the same smaller counting exponent. Kevin O’Bryant records the construction benchmark.",
+      "motivation": "How slowly can one infinite Sidon sequence grow? Erdős asked whether quadratic growth times a fixed power of the logarithm bounds the sequence at every applicable index.",
+      "statement": "Does there exist an infinite $B_2$ sequence in the printed sense and positive real constants $C$ and $D$ such that\n$$\na_k<C k^2(\\log k)^D\n$$\nfor every integer $k\\ge2$?",
+      "title": "Erdős’s quadratic growth bound with a fixed logarithmic power for a Sidon sequence"
+    },
+    "zh": {
+      "contribution": "形式陈述沿用原刊的不同项求和条件，并显式固定同一条序列、上界乘法常数和对数幂次。不等式从对数为正的第二个下标开始。",
+      "credit": "Paul Erdős 在 1980 年综述的式（6）提出此问。该页将不同项求和定义归于 Simon Sidon。Imre Z. Ruzsa 和 Javier Cilleruelo 达到相同的较小计数指数，Kevin O’Bryant 记述了这一构造进展。",
+      "motivation": "一条无穷 Sidon 序列的项能增长得多慢？Erdős 问二次增长乘固定对数幂能否统一控制每个适用下标。",
+      "statement": "是否存在一条符合原刊定义的无限 $B_2$ 序列，以及正实常数 $C,D$，使每个整数 $k\\ge2$ 都满足\n$$\na_k<C k^2(\\log k)^D?\n$$",
+      "title": "Erdős 关于 Sidon 序列的二次乘固定对数幂增长上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-201250-8E16-InfiniteSidonSequenceWithQuadraticPolylogarithmicGrowth",
+  "review_scope": {
+    "boundary_cases": "第一项为正，而 k 等于一时对数为零。k 从二起使对数因子为正，此区间内任意有限个遗漏下标可通过增大 C 覆盖。",
+    "correspondence": {
+      "conclusion": "对每个 k 至少为二，第 k 项严格小于 C 乘 k 的平方再乘 k 的自然对数的 D 次幂。",
+      "correspondence": "Lean 从零开始编号，用 a (k - 1) 表示原刊中的第 k 项。英语与中文的题面及假设逐字对应冻结稿，且各式均通过指定 KaTeX 的严格解析。",
+      "definitions": "正整数组成严格递增序列，至多两项的全部不同选择给出不同的和。Lean 检查两个不同项对间及与单项间的冲突，正性与严格递增处理空和和单项。",
+      "hypotheses": "存在同一个无穷序列以及一对正实常数 C、D，对每个大于一的自然数 k 施加增长不等式。",
+      "reviewer": "site-review-tRZk-913e_Hwykr0z3GdxFGFtb7K4_bjilo1ChpfcAM",
+      "scope": "这是同一条无限序列上的固定对数幂存在性问题。充分大下标的同阶上界经调大常数可覆盖所有适用下标。原刊式（5）的相邻提问与有限序列问题各有独立范围。",
+      "source_statement": "Erdős 1980 年综述印刷第 98 页（PDF 第 10 页），页首定义取 r 为二，页下半部原文提出式（6）。"
+    },
+    "dependencies": "以原刊图像与公开原 PDF、冻结原稿及目标、同 revision 管理资料和指定 KaTeX 为依据。目标 SHA-256 与坐标吻合。正式 Lean 核验由题仓 CI 执行。",
+    "domains": "项、下标与求和用自然数。项值和 k 嵌入实数后作增长比较。常数和指数为正实数。",
+    "nonvacuity": "适用的下标有无限多个。二的非负整数幂给出满足原刊求和定义的例子，增长条件对见证施加实际的附加要求。",
+    "preparer": "site-publication-d4df53920fdf77ea9435ffa1cbd0a04d60f735a7",
+    "reviewer": "site-review-tRZk-913e_Hwykr0z3GdxFGFtb7K4_bjilo1ChpfcAM",
+    "source_sha256": "a7c0726b542802f9c48a4c6cac5b4a8d94c3682c2a90345cb87923ec44e4957d",
+    "target_digest": "240e6fc5d53dac01370bf07952be28fd66adaa470ae17927fe7ea70117a63ba4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 98 (PDF p. 10). The question leading into equation (6). The logarithmic bound is read on indices at least two.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős poses the fixed-logarithmic-power upper bound independently after equation (5). Ruzsa and Cilleruelo reach the smaller recorded counting exponent.",
+    "revision": "d4df53920fdf77ea9435ffa1cbd0a04d60f735a7",
+    "sha256": "a7c0726b542802f9c48a4c6cac5b4a8d94c3682c2a90345cb87923ec44e4957d"
+  },
+  "source_digest": "a7c0726b542802f9c48a4c6cac5b4a8d94c3682c2a90345cb87923ec44e4957d",
+  "sources": {
+    "README.md": {
+      "sha256": "a7c0726b542802f9c48a4c6cac5b4a8d94c3682c2a90345cb87923ec44e4957d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- The natural-number index 0 stands for the first term of the sequence.\ndef ErdosSidonDistinctSums (a : ℕ → ℕ) : Prop :=\n  0 < a 0 ∧ StrictMono a ∧\n    (∀ i j k l : ℕ, i < j → k < l →\n      a i + a j = a k + a l → i = k ∧ j = l) ∧\n    (∀ i j k : ℕ, i < j → a i + a j ≠ a k)\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, ErdosSidonDistinctSums a ∧\n    ∃ C D : ℝ, 0 < C ∧ 0 < D ∧\n      ∀ k : ℕ, 1 < k →\n        (a (k - 1) : ℝ) <\n          C * (k : ℝ) ^ (2 : ℕ) * Real.rpow (Real.log (k : ℝ)) D\n",
+    "state": "preparing",
+    "target_digest": "240e6fc5d53dac01370bf07952be28fd66adaa470ae17927fe7ea70117a63ba4"
+  },
+  "target_id": "proposition"
+}
