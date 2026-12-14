@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "原刊第一项对应 a 0。数列的定义和求和条件覆盖第一项。",
+      "clause": "infinite-sequence",
+      "conclusion": "原刊的存在要求由同一条序列同时满足求和唯一性以及式（6）的增长上界。",
+      "definitions": "Lean 以自然数到自然数的函数表示一条无限下标的数列。",
+      "dependencies": "无限性来自自然数定义域与 StrictMono，增长条件也使用该函数。",
+      "hypotheses": "选定的数列须满足 ErdosSidonDistinctSums，再同增长条件合取。",
+      "nonvacuity": "StrictMono 保证每个下标对应不同的值，因而见证有无限多项。",
+      "quantifiers": "存在量词在整个命题最外层，同一个 a 是后续求和条件和增长条件的见证。",
+      "scope_and_credit": "Erdős 在第 98 页式（6）前提出无限序列问题，随后另行讨论有限序列。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原刊允许第一项恰为一，Lean 的首项正性检查接受此取值。",
+      "clause": "positive-strict-order",
+      "conclusion": "全部项是正整数，按下标严格增大，每个项值因此对应唯一的下标。",
+      "definitions": "自然数域内 0 < a 0 等价于原刊要求的第一项至少为一。",
+      "dependencies": "由自然数有序结构与 StrictMono 即可将首项正性传递到全序列。",
+      "hypotheses": "StrictMono 与首项正性合取，使严格递增与全部项的正性同时成立。",
+      "nonvacuity": "例如序列 n ↦ n+1 满足此处的两项条件，其他求和条件需要另行检查。",
+      "quantifiers": "首项满足正性，严格单调条件遍历全部自然数下标。",
+      "scope_and_credit": "Erdős 在第 98 页记述了 Sidon 的定义，包括严格递增的正整数序列。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同一对与自身比较满足结论。原刊系数为零或一，每项至多选一次。",
+      "clause": "distinct-pair-sums",
+      "conclusion": "相等的两项和迫使两组下标逐一相等。将两选项交换次序仍表示同一选择。",
+      "definitions": "每种两项选择由小下标在前的唯一有序对表示，对应原刊二元系数选择。",
+      "dependencies": "自然数加法对应原刊求和，严格顺序使每个不同项对只有一个表示。",
+      "hypotheses": "两组下标分别有 i < j 和 k < l，且两组的和相等时施加唯一性结论。",
+      "nonvacuity": "下标零和一下标已组成任何候选都必须检查的合法两项选择。",
+      "quantifiers": "任取两个合法下标对，四个下标均全称量化，两对内部都要求严格有序。",
+      "scope_and_credit": "这是 Erdős 第 98 页所记 Sidon 定义对选择恰好两项的约束。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许单项下标与对中某下标相同，另一项的严格正性直接保证这种比较。",
+      "clause": "singletons-and-empty-sum",
+      "conclusion": "每个不同项对的和都异于所有单项，再结合其他子句覆盖全部至多两项的选择。",
+      "definitions": "单项选择是 a k，空选择和为零。单项及两项选择的和均为正。",
+      "dependencies": "空和与非空和的区分由首项正性及严格递增保证，单项异值也来自严格递增。",
+      "hypotheses": "两项需要互异。全局严格递增和首项正性分别处理不同单项与空和。",
+      "nonvacuity": "例如正整数一、二、三中一加二等于三，说明跨大小比较有实质约束。",
+      "quantifiers": "每个合法的两项对均与任意一个单项下标比较，三个下标遍历整个见证。",
+      "scope_and_credit": "此条件来自原刊 at most two 的选择范围，覆盖双项和单项之间的冲突。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k 至少为三时自然对数大于一，若提高幂次，对 k 等于二可另调上界常数。",
+      "clause": "fixed-positive-constants",
+      "conclusion": "同一见证须用同一对常数控制全部适用项，形式上是嵌套于序列存在量词内的存在量词。",
+      "definitions": "乘法常数 C 和实指数 D 对应 Erdős 式（6）的 c₁ 与 c₂。",
+      "dependencies": "可在同一序列上将任意固定实指数提高为正整数，有限例外由增大 C 吸收。",
+      "hypotheses": "Lean 在实数域为二者分别设严格正性，并在其作用域内检查全部增长条件。",
+      "nonvacuity": "正实数参数域非空，且即使只取 k 等于二也必须给出实际的严格上界。",
+      "quantifiers": "同一条序列先确定，随后只选一次 C、D，最后对满足条件的 k 全称量化。",
+      "scope_and_credit": "该量词顺序表达 Erdős 所问的固定对数幂和统一乘法常数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k 等于一时对数为零，正幂的右端为零。k 等于二是第一个对数为正的下标。",
+      "clause": "applicable-indices",
+      "conclusion": "每一个 k 至少为二的下标都受上界约束，包括适用范围内的所有有限起始项。",
+      "definitions": "Lean 的 a (k - 1) 对应从一开始编号的第 k 项，左端转成实数比较。",
+      "dependencies": "已有充分大下标的固定幂上界时，有限前缀的分母为正，增大 C 覆盖其比值即可。",
+      "hypotheses": "自然数条件 1 < k 等价于 k 至少为二，减一在此域内给出准确的下标换算。",
+      "nonvacuity": "守卫从 k 等于二开始实际触发，首项仍完整地受序列定义与求和条件约束。",
+      "quantifiers": "对于选定的序列与常数，对所有自然数 k 全称量化并要求 1 < k。",
+      "scope_and_credit": "原刊 for all k 的增长要求覆盖公式可用的全部下标，冻结稿明确采用第二项起算。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k 等于二时对数介于零和一之间，使幂仍有意义，改幂次时可调整统一常数。",
+      "clause": "strict-growth-bound",
+      "conclusion": "右端是 C 乘以 k 的平方再乘以自然对数的 D 次幂，关系符为严格小于。",
+      "definitions": "Lean 将项值与 k 提升到实数，计算平方、Real.log 和 Real.rpow。",
+      "dependencies": "固定幂次时，可通过放大统一常数将非严格上界转成严格上界并覆盖有限例外。",
+      "hypotheses": "C 与 D 为正实数，k 至少为二，因而对数的幂底也严格为正。",
+      "nonvacuity": "适用下标有无限多个，每一个都要求一个有限且严格为正的右端。",
+      "quantifiers": "对每个适用下标以同一 a、C、D 检查同一严格不等式。",
+      "scope_and_credit": "Erdős 提出该上界。Ruzsa 与 Cilleruelo 的相同计数指数是相关构造进展。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ddb5b633e559267cf62280a0b6efe274f67d802c573e3383120d73e9db52af9c",
+  "repository": "lean4human/L4H-20261214-201250-8E16-InfiniteSidonSequenceWithQuadraticPolylogarithmicGrowth",
+  "reviewer_operation": "site-review-tRZk-913e_Hwykr0z3GdxFGFtb7K4_bjilo1ChpfcAM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印刷第 98 页页首定义要求正整数、严格递增与至多两项的不同选择给出不同的和。冻结稿和 Lean 覆盖两项和唯一性、两项和与单项的比较，以及由正性和严格递增直接处理的空和与单项比较。式（6）前写有 there is a B₂ sequence satisfying (for all k)。公式中的两个常数绑定于同一见证，先于全称下标选定。正首项和 log 1 为零说明下界从 k 等于二起。Lean 在该域保留严格不等式、平方和固定对数幂。证明或否证这项存在命题即可回答式（6）。",
+  "source_digest": "a7c0726b542802f9c48a4c6cac5b4a8d94c3682c2a90345cb87923ec44e4957d",
+  "target_id": "proposition"
+}
