@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "240e6fc5d53dac01370bf07952be28fd66adaa470ae17927fe7ea70117a63ba4",
-      "source": {
-        "revision": "d4df53920fdf77ea9435ffa1cbd0a04d60f735a7",
-        "path": "README.md",
-        "sha256": "a7c0726b542802f9c48a4c6cac5b4a8d94c3682c2a90345cb87923ec44e4957d",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 98 (PDF p. 10). The question leading into equation (6). The logarithmic bound is read on indices at least two.",
-        "prior_credit": "Paul Erdős poses the fixed-logarithmic-power upper bound independently after equation (5). Ruzsa and Cilleruelo reach the smaller recorded counting exponent."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist an infinite $B_2$ sequence in the printed sense and positive real constants $C$ and $D$ such that\n$$\na_k<C k^2(\\log k)^D\n$$\nfor every integer $k\\ge2$?",
@@ -35,7 +23,43 @@
           "title": "Erdős 关于 Sidon 序列的二次乘固定对数幂增长上界",
           "value": "明确一条序列的整个尾部共用一个固定对数幂和上界常数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "第一项为正，而 k 等于一时对数为零。k 从二起使对数因子为正，此区间内任意有限个遗漏下标可通过增大 C 覆盖。",
+        "correspondence": {
+          "conclusion": "对每个 k 至少为二，第 k 项严格小于 C 乘 k 的平方再乘 k 的自然对数的 D 次幂。",
+          "correspondence": "Lean 从零开始编号，用 a (k - 1) 表示原刊中的第 k 项。英语与中文的题面及假设逐字对应冻结稿，且各式均通过指定 KaTeX 的严格解析。",
+          "definitions": "正整数组成严格递增序列，至多两项的全部不同选择给出不同的和。Lean 检查两个不同项对间及与单项间的冲突，正性与严格递增处理空和和单项。",
+          "hypotheses": "存在同一个无穷序列以及一对正实常数 C、D，对每个大于一的自然数 k 施加增长不等式。",
+          "reviewer": "site-review-tRZk-913e_Hwykr0z3GdxFGFtb7K4_bjilo1ChpfcAM",
+          "scope": "这是同一条无限序列上的固定对数幂存在性问题。充分大下标的同阶上界经调大常数可覆盖所有适用下标。原刊式（5）的相邻提问与有限序列问题各有独立范围。",
+          "source_statement": "Erdős 1980 年综述印刷第 98 页（PDF 第 10 页），页首定义取 r 为二，页下半部原文提出式（6）。"
+        },
+        "dependencies": "以原刊图像与公开原 PDF、冻结原稿及目标、同 revision 管理资料和指定 KaTeX 为依据。目标 SHA-256 与坐标吻合。正式 Lean 核验由题仓 CI 执行。",
+        "domains": "项、下标与求和用自然数。项值和 k 嵌入实数后作增长比较。常数和指数为正实数。",
+        "evidence": {
+          "audit_sha256": "6e9ee508fb5125daa55c8e7e2027f1714a4fa89ee385dfe9397fffc6aa7324f1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ddb5b633e559267cf62280a0b6efe274f67d802c573e3383120d73e9db52af9c"
+        },
+        "nonvacuity": "适用的下标有无限多个。二的非负整数幂给出满足原刊求和定义的例子，增长条件对见证施加实际的附加要求。",
+        "preparer": "site-publication-d4df53920fdf77ea9435ffa1cbd0a04d60f735a7",
+        "reviewer": "site-review-tRZk-913e_Hwykr0z3GdxFGFtb7K4_bjilo1ChpfcAM",
+        "source_sha256": "a7c0726b542802f9c48a4c6cac5b4a8d94c3682c2a90345cb87923ec44e4957d",
+        "target_digest": "240e6fc5d53dac01370bf07952be28fd66adaa470ae17927fe7ea70117a63ba4"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 98 (PDF p. 10). The question leading into equation (6). The logarithmic bound is read on indices at least two.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős poses the fixed-logarithmic-power upper bound independently after equation (5). Ruzsa and Cilleruelo reach the smaller recorded counting exponent.",
+        "revision": "d4df53920fdf77ea9435ffa1cbd0a04d60f735a7",
+        "sha256": "a7c0726b542802f9c48a4c6cac5b4a8d94c3682c2a90345cb87923ec44e4957d"
+      },
+      "state": "ready",
+      "target_digest": "240e6fc5d53dac01370bf07952be28fd66adaa470ae17927fe7ea70117a63ba4"
     }
   }
 }
